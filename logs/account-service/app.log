@@ -1,0 +1,890 @@
+2026-12-12T05:28:37.164+05:30  INFO 26120 --- [account-service] [main] c.b.a.AccountServiceApplication          : Starting AccountServiceApplication using Java 26.0.2.1 with PID 26120 (D:\Projects\banking-system\account-service\target\classes started by ASUS in D:\Projects\banking-system\account-service)
+2026-12-12T05:28:37.174+05:30  INFO 26120 --- [account-service] [main] c.b.a.AccountServiceApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T05:28:38.520+05:30  INFO 26120 --- [account-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-12T05:28:38.615+05:30  INFO 26120 --- [account-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 79 ms. Found 1 JPA repository interface.
+2026-12-12T05:28:39.405+05:30  INFO 26120 --- [account-service] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-12-12T05:28:39.431+05:30  INFO 26120 --- [account-service] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T05:28:39.432+05:30  INFO 26120 --- [account-service] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-12T05:28:39.518+05:30  INFO 26120 --- [account-service] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 2275 ms
+2026-12-12T05:28:39.847+05:30  INFO 26120 --- [account-service] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-12T05:28:39.933+05:30  INFO 26120 --- [account-service] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-12T05:28:40.588+05:30  INFO 26120 --- [account-service] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-12T05:28:40.638+05:30  INFO 26120 --- [account-service] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-12T05:28:41.177+05:30  INFO 26120 --- [account-service] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@559c4e06
+2026-12-12T05:28:41.180+05:30  INFO 26120 --- [account-service] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-12T05:28:41.288+05:30  WARN 26120 --- [account-service] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-12T05:28:41.318+05:30  INFO 26120 --- [account-service] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/account_db?createDatabaseIfNotExist=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.46
+	Default catalog/schema: account_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-12T05:28:42.713+05:30  INFO 26120 --- [account-service] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-12T05:28:42.840+05:30  INFO 26120 --- [account-service] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-12T05:28:42.951+05:30  INFO 26120 --- [account-service] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-12T05:28:43.259+05:30  WARN 26120 --- [account-service] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-12T05:28:43.925+05:30  INFO 26120 --- [account-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-12T05:28:44.080+05:30  INFO 26120 --- [account-service] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-12-12T05:28:44.147+05:30  INFO 26120 --- [account-service] [main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-account-service-group-1
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = account-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-12-12T05:28:44.213+05:30  INFO 26120 --- [account-service] [main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-12T05:28:44.485+05:30  INFO 26120 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-12T05:28:44.485+05:30  INFO 26120 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-12T05:28:44.485+05:30  INFO 26120 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797033524482
+2026-12-12T05:28:44.500+05:30  INFO 26120 --- [account-service] [main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Subscribed to topic(s): transaction.completed
+2026-12-12T05:28:44.515+05:30  INFO 26120 --- [account-service] [main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-account-service-group-2
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = account-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-12-12T05:28:44.518+05:30  INFO 26120 --- [account-service] [main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-12T05:28:44.529+05:30  INFO 26120 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-12T05:28:44.530+05:30  INFO 26120 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-12T05:28:44.531+05:30  INFO 26120 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797033524529
+2026-12-12T05:28:44.536+05:30  INFO 26120 --- [account-service] [main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Subscribed to topic(s): fraud.detected
+2026-12-12T05:28:44.562+05:30  INFO 26120 --- [account-service] [main] c.b.a.AccountServiceApplication          : Started AccountServiceApplication in 8.021 seconds (process running for 8.584)
+2026-12-12T05:28:45.410+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 3 : {transaction.completed=LEADER_NOT_AVAILABLE}
+2026-12-12T05:28:45.410+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 3 : {fraud.detected=LEADER_NOT_AVAILABLE}
+2026-12-12T05:28:45.413+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cluster ID: Q2F-Ll4mRO6wV7L_n49u1g
+2026-12-12T05:28:45.413+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cluster ID: Q2F-Ll4mRO6wV7L_n49u1g
+2026-12-12T05:28:45.554+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 7 : {transaction.completed=LEADER_NOT_AVAILABLE}
+2026-12-12T05:28:45.554+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 7 : {fraud.detected=LEADER_NOT_AVAILABLE}
+2026-12-12T05:28:45.789+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 9 : {fraud.detected=LEADER_NOT_AVAILABLE}
+2026-12-12T05:28:45.799+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 9 : {transaction.completed=LEADER_NOT_AVAILABLE}
+2026-12-12T05:28:47.025+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-12-12T05:28:47.029+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] (Re-)joining group
+2026-12-12T05:28:47.085+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Request joining group due to: need to re-join with the given member-id: consumer-account-service-group-2-4d992e82-1368-49c2-8518-e35b33ae39e6
+2026-12-12T05:28:47.087+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] (Re-)joining group
+2026-12-12T05:28:47.115+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-12-12T05:28:47.117+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] (Re-)joining group
+2026-12-12T05:28:47.134+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Request joining group due to: need to re-join with the given member-id: consumer-account-service-group-1-802184a9-c4a3-4e4b-a7b4-d83fdbead7c7
+2026-12-12T05:28:47.136+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] (Re-)joining group
+2026-12-12T05:28:53.130+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Successfully joined group with generation Generation{generationId=1, memberId='consumer-account-service-group-1-802184a9-c4a3-4e4b-a7b4-d83fdbead7c7', protocol='range'}
+2026-12-12T05:28:53.134+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Successfully joined group with generation Generation{generationId=1, memberId='consumer-account-service-group-2-4d992e82-1368-49c2-8518-e35b33ae39e6', protocol='range'}
+2026-12-12T05:28:53.144+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Finished assignment for group at generation 1: {consumer-account-service-group-1-802184a9-c4a3-4e4b-a7b4-d83fdbead7c7=Assignment(partitions=[transaction.completed-0]), consumer-account-service-group-2-4d992e82-1368-49c2-8518-e35b33ae39e6=Assignment(partitions=[fraud.detected-0])}
+2026-12-12T05:28:53.250+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Successfully synced group in generation Generation{generationId=1, memberId='consumer-account-service-group-1-802184a9-c4a3-4e4b-a7b4-d83fdbead7c7', protocol='range'}
+2026-12-12T05:28:53.251+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Notifying assignor about the new Assignment(partitions=[transaction.completed-0])
+2026-12-12T05:28:53.253+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Successfully synced group in generation Generation{generationId=1, memberId='consumer-account-service-group-2-4d992e82-1368-49c2-8518-e35b33ae39e6', protocol='range'}
+2026-12-12T05:28:53.253+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Notifying assignor about the new Assignment(partitions=[fraud.detected-0])
+2026-12-12T05:28:53.255+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Adding newly assigned partitions: [transaction.completed-0]
+2026-12-12T05:28:53.255+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Adding newly assigned partitions: [fraud.detected-0]
+2026-12-12T05:28:53.281+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Found no committed offset for partition transaction.completed-0
+2026-12-12T05:28:53.281+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Found no committed offset for partition fraud.detected-0
+2026-12-12T05:28:53.318+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Resetting offset for partition fraud.detected-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-12-12T05:28:53.318+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Resetting offset for partition transaction.completed-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-12-12T05:28:53.320+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : account-service-group: partitions assigned: [transaction.completed-0]
+2026-12-12T05:28:53.320+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : account-service-group: partitions assigned: [fraud.detected-0]
+2026-12-12T05:34:46.594+05:30  INFO 26120 --- [account-service] [http-nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T05:34:46.599+05:30  INFO 26120 --- [account-service] [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T05:34:46.625+05:30  INFO 26120 --- [account-service] [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 25 ms
+2026-12-12T05:34:47.014+05:30  INFO 26120 --- [account-service] [http-nio-8081-exec-1] c.b.a.service.AccountService             : Creating account for: hello@gmail.com
+2026-12-12T05:34:47.752+05:30 ERROR 26120 --- [account-service] [http-nio-8081-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.lang.RuntimeException: Account already exists: hello@gmail.com] with root cause
+
+java.lang.RuntimeException: Account already exists: hello@gmail.com
+	at com.banking.accountservice.service.AccountService.createAccount(AccountService.java:29) ~[classes/:na]
+	at com.banking.accountservice.controller.AccountController.createAccount(AccountController.java:36) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:934) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:853) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1000) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:903) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:649) ~[tomcat-embed-core-11.0.24.jar:6.1]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:874) ~[spring-webmvc-7.0.9.jar:7.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.24.jar:6.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.ServerHttpObservationFilter.doFilterInternal(ServerHttpObservationFilter.java:110) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.0.9.jar:7.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:535) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:406) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1307) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2036) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:949) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:483) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.24.jar:11.0.24]
+	at java.base/java.lang.Thread.run(Thread.java:1516) ~[na:na]
+
+2026-12-12T05:43:36.019+05:30  INFO 26120 --- [account-service] [http-nio-8081-exec-2] c.b.a.service.AccountService             : Creating account for: hello@gmail.com
+2026-12-12T05:43:36.272+05:30  INFO 26120 --- [account-service] [http-nio-8081-exec-2] c.b.a.service.AccountService             : Account created: 941777459779
+2026-12-12T05:46:27.528+05:30  INFO 26120 --- [account-service] [http-nio-8081-exec-4] c.b.a.service.AccountService             : Creating account for: hellothere@gmail.com
+2026-12-12T05:46:27.566+05:30  INFO 26120 --- [account-service] [http-nio-8081-exec-4] c.b.a.service.AccountService             : Account created: 806455971449
+2026-12-12T06:21:06.387+05:30  WARN 26120 --- [account-service] [HikariPool-1:housekeeper] com.zaxxer.hikari.pool.PoolBase          : HikariPool-1 - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@69472bff (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+2026-12-12T06:21:07.317+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node 2147483646 disconnected.
+2026-12-12T06:21:07.317+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node 1 disconnected.
+2026-12-12T06:21:07.320+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight FETCH request with correlation id 7299 due to node 1 being disconnected (elapsed time since creation: 503ms, elapsed time since send: 503ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:07.321+05:30  INFO 26120 --- [account-service] [kafka-coordinator-heartbeat-thread | account-service-group] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:07.321+05:30  INFO 26120 --- [account-service] [kafka-coordinator-heartbeat-thread | account-service-group] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node 1 disconnected.
+2026-12-12T06:21:07.324+05:30  INFO 26120 --- [account-service] [kafka-coordinator-heartbeat-thread | account-service-group] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight FETCH request with correlation id 7300 due to node 1 being disconnected (elapsed time since creation: 510ms, elapsed time since send: 510ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:07.325+05:30  INFO 26120 --- [account-service] [kafka-coordinator-heartbeat-thread | account-service-group] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight METADATA request with correlation id 7301 due to node 1 being disconnected (elapsed time since creation: 410ms, elapsed time since send: 410ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:07.323+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Error sending fetch request (sessionId=249354056, epoch=6224) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-12-12T06:21:07.328+05:30  INFO 26120 --- [account-service] [kafka-coordinator-heartbeat-thread | account-service-group] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node 2147483646 disconnected.
+2026-12-12T06:21:07.330+05:30  INFO 26120 --- [account-service] [kafka-coordinator-heartbeat-thread | account-service-group] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Error sending fetch request (sessionId=175956625, epoch=6224) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-12-12T06:21:07.332+05:30  INFO 26120 --- [account-service] [kafka-coordinator-heartbeat-thread | account-service-group] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: true. Rediscovery will be attempted.
+2026-12-12T06:21:07.332+05:30  INFO 26120 --- [account-service] [kafka-coordinator-heartbeat-thread | account-service-group] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false) is unavailable or invalid due to cause: coordinator unavailable. isDisconnected: true. Rediscovery will be attempted.
+2026-12-12T06:21:07.335+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:07.335+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 7300 due to node -1 being disconnected (elapsed time since creation: 7ms, elapsed time since send: 7ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:07.336+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:07.431+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:07.446+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node 1 disconnected.
+2026-12-12T06:21:07.447+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 7302 due to node 1 being disconnected (elapsed time since creation: 1ms, elapsed time since send: 1ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:07.665+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:07.666+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node 1 disconnected.
+2026-12-12T06:21:07.667+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 7303 due to node 1 being disconnected (elapsed time since creation: 2ms, elapsed time since send: 2ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:07.667+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 7302 due to node -1 being disconnected (elapsed time since creation: 2ms, elapsed time since send: 2ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:07.667+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:07.667+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:07.672+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:07.673+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 7304 due to node -1 being disconnected (elapsed time since creation: 2ms, elapsed time since send: 2ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:07.673+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:07.899+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:07.955+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:07.955+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 7304 due to node -1 being disconnected (elapsed time since creation: 2ms, elapsed time since send: 2ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:07.956+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:08.045+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:08.046+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 7306 due to node -1 being disconnected (elapsed time since creation: 5ms, elapsed time since send: 5ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:08.046+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:08.114+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:08.166+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:08.342+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:08.397+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:08.398+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 7306 due to node -1 being disconnected (elapsed time since creation: 2ms, elapsed time since send: 2ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:08.398+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:08.768+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:08.769+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 7307 due to node -1 being disconnected (elapsed time since creation: 160ms, elapsed time since send: 160ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T06:21:08.770+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:09.271+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:09.272+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-12T06:21:09.273+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:09.575+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:09.576+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-12T06:21:09.576+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:09.577+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:09.627+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:10.076+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:10.127+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:10.304+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T06:21:10.355+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:10.356+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-12T06:21:10.356+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:11.130+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:11.130+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-12T06:21:11.131+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:11.359+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:11.359+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-12T06:21:11.359+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:11.837+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node 1 disconnected.
+2026-12-12T06:21:11.838+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-12T06:21:11.838+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Error sending fetch request (sessionId=175956625, epoch=INITIAL) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-12-12T06:21:11.851+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node 1 disconnected.
+2026-12-12T06:21:11.851+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Connection to node 1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-12T06:21:11.852+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.kafka.clients.FetchSessionHandler    : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Error sending fetch request (sessionId=249354056, epoch=INITIAL) to node 1:
+
+org.apache.kafka.common.errors.DisconnectException
+
+2026-12-12T06:21:12.132+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:12.132+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-12T06:21:12.133+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:12.360+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T06:21:12.361+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Connection to node -1 (localhost/127.0.0.1:9092) could not be established. Node may not be available.
+2026-12-12T06:21:12.361+05:30  WARN 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T06:21:12.482+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Revoke previously assigned partitions [fraud.detected-0]
+2026-12-12T06:21:12.482+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Revoke previously assigned partitions [transaction.completed-0]
+2026-12-12T06:21:12.489+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : account-service-group: partitions revoked: [transaction.completed-0]
+2026-12-12T06:21:12.489+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : account-service-group: partitions revoked: [fraud.detected-0]
+2026-12-12T06:21:12.494+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-12-12T06:21:12.494+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-12-12T06:21:12.495+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Request joining group due to: consumer pro-actively leaving the group
+2026-12-12T06:21:12.495+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Request joining group due to: consumer pro-actively leaving the group
+2026-12-12T06:21:12.495+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Unsubscribed all topics or patterns and assigned partitions
+2026-12-12T06:21:12.495+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Unsubscribed all topics or patterns and assigned partitions
+2026-12-12T06:21:12.505+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-12-12T06:21:12.505+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Resetting generation and member id due to: consumer pro-actively leaving the group
+2026-12-12T06:21:12.505+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Request joining group due to: consumer pro-actively leaving the group
+2026-12-12T06:21:12.505+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Request joining group due to: consumer pro-actively leaving the group
+2026-12-12T06:21:12.518+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-12-12T06:21:12.518+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics scheduler closed
+2026-12-12T06:21:12.518+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-12-12T06:21:12.518+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-12-12T06:21:12.519+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-12-12T06:21:12.519+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+2026-12-12T06:21:12.519+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-12-12T06:21:12.519+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.apache.kafka.common.metrics.Metrics    : Metrics reporters closed
+2026-12-12T06:21:12.541+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-account-service-group-1 unregistered
+2026-12-12T06:21:12.542+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.kafka.common.utils.AppInfoParser     : App info kafka.consumer for consumer-account-service-group-2 unregistered
+2026-12-12T06:21:12.543+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : account-service-group: Consumer stopped
+2026-12-12T06:21:12.543+05:30  INFO 26120 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : account-service-group: Consumer stopped
+2026-12-12T06:21:12.549+05:30  INFO 26120 --- [account-service] [SpringApplicationShutdownHook] o.s.boot.tomcat.GracefulShutdown         : Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-12T06:21:12.567+05:30  INFO 26120 --- [account-service] [tomcat-shutdown] o.s.boot.tomcat.GracefulShutdown         : Graceful shutdown complete
+2026-12-12T06:21:12.588+05:30  INFO 26120 --- [account-service] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-12T06:21:12.606+05:30  INFO 26120 --- [account-service] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-12T06:21:16.623+05:30  INFO 26120 --- [account-service] [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-12-12T07:34:03.364+05:30  INFO 28080 --- [account-service] [main] c.b.a.AccountServiceApplication          : Starting AccountServiceApplication using Java 26.0.2.1 with PID 28080 (D:\Projects\banking-system\account-service\target\classes started by ASUS in D:\Projects\banking-system\account-service)
+2026-12-12T07:34:03.373+05:30  INFO 28080 --- [account-service] [main] c.b.a.AccountServiceApplication          : No active profile set, falling back to 1 default profile: "default"
+2026-12-12T07:34:06.486+05:30  INFO 28080 --- [account-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-12T07:34:06.670+05:30  INFO 28080 --- [account-service] [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 148 ms. Found 1 JPA repository interface.
+2026-12-12T07:34:08.536+05:30  INFO 28080 --- [account-service] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-12-12T07:34:08.578+05:30  INFO 28080 --- [account-service] [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-12T07:34:08.580+05:30  INFO 28080 --- [account-service] [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-12-12T07:34:08.888+05:30  INFO 28080 --- [account-service] [main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 5317 ms
+2026-12-12T07:34:10.269+05:30  INFO 28080 --- [account-service] [main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-12T07:34:10.462+05:30  INFO 28080 --- [account-service] [main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-12-12T07:34:12.242+05:30  INFO 28080 --- [account-service] [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-12T07:34:12.334+05:30  INFO 28080 --- [account-service] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-12T07:34:13.666+05:30  INFO 28080 --- [account-service] [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7641ed02
+2026-12-12T07:34:13.672+05:30  INFO 28080 --- [account-service] [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-12T07:34:13.859+05:30  WARN 28080 --- [account-service] [main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-12T07:34:13.909+05:30  INFO 28080 --- [account-service] [main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/account_db?createDatabaseIfNotExist=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.46
+	Default catalog/schema: account_db/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-12T07:34:16.625+05:30  INFO 28080 --- [account-service] [main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-12T07:34:16.866+05:30  INFO 28080 --- [account-service] [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-12T07:34:17.049+05:30  INFO 28080 --- [account-service] [main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-12T07:34:17.696+05:30  WARN 28080 --- [account-service] [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-12T07:34:19.472+05:30  INFO 28080 --- [account-service] [main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-12T07:34:19.798+05:30  INFO 28080 --- [account-service] [main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-12-12T07:34:19.920+05:30  INFO 28080 --- [account-service] [main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-account-service-group-1
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = account-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-12-12T07:34:20.035+05:30  INFO 28080 --- [account-service] [main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-12T07:34:20.538+05:30  INFO 28080 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-12T07:34:20.541+05:30  INFO 28080 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-12T07:34:20.542+05:30  INFO 28080 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797041060534
+2026-12-12T07:34:20.566+05:30  INFO 28080 --- [account-service] [main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Subscribed to topic(s): fraud.detected
+2026-12-12T07:34:20.602+05:30  INFO 28080 --- [account-service] [main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-account-service-group-2
+	client.rack = 
+	config.providers = []
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = account-service-group
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.rebootstrap.trigger.ms = 300000
+	metadata.recovery.strategy = rebootstrap
+	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.assertion.algorithm = RS256
+	sasl.oauthbearer.assertion.claim.aud = null
+	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+	sasl.oauthbearer.assertion.claim.iss = null
+	sasl.oauthbearer.assertion.claim.jti.include = false
+	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+	sasl.oauthbearer.assertion.claim.sub = null
+	sasl.oauthbearer.assertion.file = null
+	sasl.oauthbearer.assertion.private.key.file = null
+	sasl.oauthbearer.assertion.private.key.passphrase = null
+	sasl.oauthbearer.assertion.template.file = null
+	sasl.oauthbearer.client.credentials.client.id = null
+	sasl.oauthbearer.client.credentials.client.secret = null
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = []
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+	sasl.oauthbearer.scope = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	share.acknowledgement.mode = implicit
+	share.acquire.mode = BATCH_OPTIMIZED
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = []
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
+
+2026-12-12T07:34:20.605+05:30  INFO 28080 --- [account-service] [main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+2026-12-12T07:34:20.624+05:30  INFO 28080 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka version: 4.2.1
+2026-12-12T07:34:20.625+05:30  INFO 28080 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka commitId: 92f61c44867f39dc
+2026-12-12T07:34:20.626+05:30  INFO 28080 --- [account-service] [main] o.a.kafka.common.utils.AppInfoParser     : Kafka startTimeMs: 1797041060624
+2026-12-12T07:34:20.633+05:30  INFO 28080 --- [account-service] [main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Subscribed to topic(s): transaction.completed
+2026-12-12T07:34:20.678+05:30  INFO 28080 --- [account-service] [main] c.b.a.AccountServiceApplication          : Started AccountServiceApplication in 19.085 seconds (process running for 21.039)
+2026-12-12T07:34:21.457+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:21.457+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:21.461+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 1 due to node -1 being disconnected (elapsed time since creation: 82ms, elapsed time since send: 82ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:21.461+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 1 due to node -1 being disconnected (elapsed time since creation: 78ms, elapsed time since send: 78ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:21.466+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:21.467+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:21.604+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:21.605+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 2 due to node -1 being disconnected (elapsed time since creation: 7ms, elapsed time since send: 7ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:21.607+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:21.607+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:21.612+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 2 due to node -1 being disconnected (elapsed time since creation: 4ms, elapsed time since send: 4ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:21.613+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:21.720+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:21.721+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 3 due to node -1 being disconnected (elapsed time since creation: 3ms, elapsed time since send: 3ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:21.723+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:21.728+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:21.729+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 3 due to node -1 being disconnected (elapsed time since creation: 8ms, elapsed time since send: 8ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:21.729+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:21.816+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:21.823+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:21.870+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:21.923+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:21.924+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 5 due to node -1 being disconnected (elapsed time since creation: 12ms, elapsed time since send: 12ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:21.925+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:22.103+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:22.109+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 4 due to node -1 being disconnected (elapsed time since creation: 5ms, elapsed time since send: 5ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:22.110+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:22.249+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:22.486+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:22.754+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:22.756+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 6 due to node -1 being disconnected (elapsed time since creation: 8ms, elapsed time since send: 8ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:22.762+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:22.917+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:22.919+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 5 due to node -1 being disconnected (elapsed time since creation: 3ms, elapsed time since send: 3ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:22.920+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:23.460+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:23.513+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:23.638+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:23.689+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:24.231+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:24.232+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 7 due to node -1 being disconnected (elapsed time since creation: 15ms, elapsed time since send: 15ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:24.233+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:24.570+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:24.571+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 6 due to node -1 being disconnected (elapsed time since creation: 8ms, elapsed time since send: 8ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:24.572+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:25.069+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:25.644+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:25.646+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 7 due to node -1 being disconnected (elapsed time since creation: 64ms, elapsed time since send: 64ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:25.647+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:25.674+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:25.675+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 8 due to node -1 being disconnected (elapsed time since creation: 7ms, elapsed time since send: 7ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:25.676+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:26.584+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:26.656+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:26.657+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 9 due to node -1 being disconnected (elapsed time since creation: 9ms, elapsed time since send: 9ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:26.657+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:26.878+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:26.882+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 10 due to node -1 being disconnected (elapsed time since creation: 17ms, elapsed time since send: 17ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:26.884+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:27.588+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:27.710+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:27.712+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 11 due to node -1 being disconnected (elapsed time since creation: 3ms, elapsed time since send: 3ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:27.713+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:27.832+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:27.833+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 10 due to node -1 being disconnected (elapsed time since creation: 9ms, elapsed time since send: 9ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:27.834+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:28.607+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Node -1 disconnected.
+2026-12-12T07:34:28.607+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cancelled in-flight API_VERSIONS request with correlation id 12 due to node -1 being disconnected (elapsed time since creation: 15ms, elapsed time since send: 15ms, throttle time: 0ms, request timeout: 30000ms)
+2026-12-12T07:34:28.608+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Bootstrap broker localhost:9092 (id: -1 rack: null isFenced: false) disconnected
+2026-12-12T07:34:28.757+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Rebootstrapping with [localhost/127.0.0.1:9092]
+2026-12-12T07:34:31.566+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 16 : {transaction.completed=LEADER_NOT_AVAILABLE}
+2026-12-12T07:34:31.569+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Cluster ID: Q2F-Ll4mRO6wV7L_n49u1g
+2026-12-12T07:34:31.569+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 14 : {fraud.detected=LEADER_NOT_AVAILABLE}
+2026-12-12T07:34:31.574+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Cluster ID: Q2F-Ll4mRO6wV7L_n49u1g
+2026-12-12T07:34:31.739+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 18 : {fraud.detected=LEADER_NOT_AVAILABLE}
+2026-12-12T07:34:31.761+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 20 : {transaction.completed=LEADER_NOT_AVAILABLE}
+2026-12-12T07:34:32.065+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 20 : {fraud.detected=LEADER_NOT_AVAILABLE}
+2026-12-12T07:34:32.095+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 22 : {transaction.completed=LEADER_NOT_AVAILABLE}
+2026-12-12T07:34:32.560+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 24 : {transaction.completed=LEADER_NOT_AVAILABLE}
+2026-12-12T07:34:32.612+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 22 : {fraud.detected=LEADER_NOT_AVAILABLE}
+2026-12-12T07:34:33.327+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 26 : {transaction.completed=LEADER_NOT_AVAILABLE}
+2026-12-12T07:34:33.584+05:30  WARN 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] org.apache.kafka.clients.NetworkClient   : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] The metadata response from the cluster reported a recoverable issue with correlation id 24 : {fraud.detected=LEADER_NOT_AVAILABLE}
+2026-12-12T07:34:34.434+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-12-12T07:34:34.439+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] (Re-)joining group
+2026-12-12T07:34:34.530+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Request joining group due to: need to re-join with the given member-id: consumer-account-service-group-2-cda9efb7-930f-4761-9d3a-9833b49256f5
+2026-12-12T07:34:34.531+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] (Re-)joining group
+2026-12-12T07:34:34.628+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null isFenced: false)
+2026-12-12T07:34:34.631+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] (Re-)joining group
+2026-12-12T07:34:34.677+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Request joining group due to: need to re-join with the given member-id: consumer-account-service-group-1-66dbf303-1bc6-4158-9fc9-10b147c0250b
+2026-12-12T07:34:34.678+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] (Re-)joining group
+2026-12-12T07:35:19.244+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Successfully joined group with generation Generation{generationId=2, memberId='consumer-account-service-group-1-66dbf303-1bc6-4158-9fc9-10b147c0250b', protocol='range'}
+2026-12-12T07:35:19.244+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Successfully joined group with generation Generation{generationId=2, memberId='consumer-account-service-group-2-cda9efb7-930f-4761-9d3a-9833b49256f5', protocol='range'}
+2026-12-12T07:35:19.312+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Finished assignment for group at generation 2: {consumer-account-service-group-2-cda9efb7-930f-4761-9d3a-9833b49256f5=Assignment(partitions=[transaction.completed-0]), consumer-account-service-group-1-66dbf303-1bc6-4158-9fc9-10b147c0250b=Assignment(partitions=[fraud.detected-0])}
+2026-12-12T07:35:19.575+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Successfully synced group in generation Generation{generationId=2, memberId='consumer-account-service-group-1-66dbf303-1bc6-4158-9fc9-10b147c0250b', protocol='range'}
+2026-12-12T07:35:19.583+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Notifying assignor about the new Assignment(partitions=[fraud.detected-0])
+2026-12-12T07:35:19.593+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Adding newly assigned partitions: [fraud.detected-0]
+2026-12-12T07:35:19.604+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Successfully synced group in generation Generation{generationId=2, memberId='consumer-account-service-group-2-cda9efb7-930f-4761-9d3a-9833b49256f5', protocol='range'}
+2026-12-12T07:35:19.618+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Notifying assignor about the new Assignment(partitions=[transaction.completed-0])
+2026-12-12T07:35:19.624+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Adding newly assigned partitions: [transaction.completed-0]
+2026-12-12T07:35:19.696+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Found no committed offset for partition fraud.detected-0
+2026-12-12T07:35:19.696+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Found no committed offset for partition transaction.completed-0
+2026-12-12T07:35:19.757+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-account-service-group-1, groupId=account-service-group] Resetting offset for partition fraud.detected-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-12-12T07:35:19.757+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-account-service-group-2, groupId=account-service-group] Resetting offset for partition transaction.completed-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+2026-12-12T07:35:19.760+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#1-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : account-service-group: partitions assigned: [transaction.completed-0]
+2026-12-12T07:35:19.760+05:30  INFO 28080 --- [account-service] [org.springframework.kafka.KafkaListenerEndpointContainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : account-service-group: partitions assigned: [fraud.detected-0]
+2026-12-12T07:38:48.652+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-12T07:38:48.655+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-12T07:38:48.660+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+2026-12-12T07:42:35.368+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-3] c.b.a.service.AccountService             : Deducting balance 1000 from 806455971449
+2026-12-12T07:42:35.498+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-3] c.b.a.service.AccountService             : Balance updated. New Balance: 19000.00
+2026-12-12T07:55:14.487+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-4] c.b.a.service.AccountService             : Deducting balance 1000 from 806455971449
+2026-12-12T07:55:14.589+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-4] c.b.a.service.AccountService             : Balance updated. New Balance: 18000.00
+2026-12-12T07:59:49.038+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-6] c.b.a.service.AccountService             : Deducting balance 1000 from 806455971449
+2026-12-12T07:59:49.100+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-6] c.b.a.service.AccountService             : Balance updated. New Balance: 17000.00
+2026-12-12T08:09:45.554+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-5] c.b.a.service.AccountService             : Deducting balance 1000 from 806455971449
+2026-12-12T08:09:45.635+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-5] c.b.a.service.AccountService             : Balance updated. New Balance: 16000.00
+2026-12-12T08:12:05.074+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-7] c.b.a.service.AccountService             : Deducting balance 1000 from 806455971449
+2026-12-12T08:12:05.102+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-7] c.b.a.service.AccountService             : Balance updated. New Balance: 15000.00
+2026-12-12T08:14:17.859+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-2] c.b.a.service.AccountService             : Deducting balance 1000 from 806455971449
+2026-12-12T08:14:17.886+05:30  INFO 28080 --- [account-service] [http-nio-8081-exec-2] c.b.a.service.AccountService             : Balance updated. New Balance: 14000.00

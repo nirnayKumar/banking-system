@@ -1,0 +1,28 @@
+filebeat.inputs:
+
+  - type: filestream
+    id: spring-account
+    paths:
+      - /var/log/spring/account-service/*.log
+    fields:
+      service: account-service
+    fields_under_root: true
+
+  - type: filestream
+    id: spring-transaction
+    paths:
+      - /var/log/spring/transaction-service/*.log
+    fields:
+      service: transaction-service
+    fields_under_root: true
+
+  - type: filestream
+    id: spring-payment
+    paths:
+      - /var/log/spring/payment-service/*.log
+    fields:
+      service: payment-service
+    fields_under_root: true
+
+output.logstash:
+  hosts: ["logstash:5044"]
