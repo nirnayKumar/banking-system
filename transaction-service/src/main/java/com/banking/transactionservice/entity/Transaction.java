@@ -15,11 +15,13 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-@Entity 
+@Entity
+@Table(name = "transactions") 
 @Data 
 @AllArgsConstructor 
 @NoArgsConstructor 
@@ -49,6 +51,7 @@ public class Transaction {
     private String description;
     private String failureReason;
     private String referenceNumber;
+    private String paymentId;
 
     @CreationTimestamp 
     private LocalDateTime createdAt;

@@ -1,5 +1,6 @@
 package com.banking.paymentservice.controller;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
@@ -36,12 +37,10 @@ public class PaymentController {
     }
 
     @PostMapping("/webhook")
-    public ResponseEntity<String> handleWebhook(
+    public ResponseEntity<Void> handleWebhook(
             @RequestBody Map<String, Object> payload) {
 
-        paymentService.handleWebhook(payload);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body("Webhook processed");
+            return ResponseEntity.ok().build();
     }
 
 }

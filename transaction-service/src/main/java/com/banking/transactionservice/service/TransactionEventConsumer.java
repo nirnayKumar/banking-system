@@ -3,7 +3,6 @@ package com.banking.transactionservice.service;
 import java.math.BigDecimal;
 import java.security.SecureRandom;
 import java.time.Duration;
-import java.util.HashMap;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -13,6 +12,8 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
 
+import com.banking.transactionservice.client.AccountServiceClient;
+import com.banking.transactionservice.dto.OtpGeneratedEvent;
 import com.banking.transactionservice.entity.Transaction;
 import com.banking.transactionservice.entity.enums.TransactionStatus;
 import com.banking.transactionservice.repository.TransactionRepository;
@@ -25,6 +26,7 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class TransactionEventConsumer {
     private final TransactionService transactionService;
+    private final AccountServiceClient accountServiceClient;
     private final SecureRandom random = new SecureRandom();
     private final TransactionRepository transactionRepo;
     private final RedisTemplate<String, String> redisTemplate;
@@ -55,7 +57,7 @@ public class TransactionEventConsumer {
             }
 
             String otp = String.format("%06d", random.nextInt(1_000_000));
-            String otpKey = "verfication:otp" + transactionId;
+            String otpKey = "verification:otp" + transactionId;
 
             redisTemplate.opsForValue().set(otpKey, otp, Duration.ofMinutes(otpExpiryMinutes));
 
@@ -63,13 +65,14 @@ public class TransactionEventConsumer {
             transactionRepo.save(transaction);
 
             log.info("OTP generated for transaction: {} expires in {} mind", transactionId, otpExpiryMinutes);
-
-            Map<String, Object> otpEvent = new HashMap<>();
-            otpEvent.put("transactionId", transactionId);
-            otpEvent.put("accountNumber", accountNumber);
-            otpEvent.put("reason", reason);
-            otpEvent.put("otp", otp);
-            otpEvent.put("amount", amount);
+            
+            OtpGeneratedEvent otpEvent = new OtpGeneratedEvent(
+                transactionId,
+                accountNumber,
+                reason,
+                otp,
+                amount
+            );
 
             kafkaTemplate.send(TRANSACTION_OTP_GENERATED_TOPIC, transactionId, otpEvent);
         } catch (Exception e) {
@@ -86,5 +89,4 @@ public class TransactionEventConsumer {
             log.error("Error processing fraud check result: {}", e.getMessage());
         }
     }
-
 }

@@ -76,5 +76,9 @@ public class AccountController {
         return ResponseEntity.ok("Balance credited Successfully");
     }
 
-
+    @GetMapping("/{accountNumber}/contact")
+    public ResponseEntity<String> getAccountContact(@PathVariable String accountNumber) {
+        return ResponseEntity.ok(accountService.getAccountContact(accountNumber));
+    }
+    
 }

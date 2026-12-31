@@ -24,5 +24,21 @@ filebeat.inputs:
       service: payment-service
     fields_under_root: true
 
+  - type: filestream
+    id: spring-notification
+    paths:
+      - /var/log/spring/notification-service/*.log
+    fields:
+      service: notification-service
+    fields_under_root: true
+  
+  - type: filestream
+    id: spring-fraud-detection
+    paths:
+      - /var/log/spring/fraud-detection-service/*.log
+    fields:
+      service: fraud-detection-service
+    fields_under_root: true
+
 output.logstash:
   hosts: ["logstash:5044"]

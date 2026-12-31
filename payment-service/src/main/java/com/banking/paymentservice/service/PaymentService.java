@@ -4,9 +4,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
+import com.banking.paymentservice.client.AccountServiceClient;
 import com.banking.paymentservice.dto.CreatePaymentRequest;
 import com.banking.paymentservice.dto.PaymentOrder;
 import com.banking.paymentservice.dto.PaymentOrderResponse;
@@ -25,6 +27,7 @@ import lombok.extern.slf4j.Slf4j;
 public class PaymentService {
 
     private final PaymentRepository paymentRepository;
+    private final AccountServiceClient accountServiceClient;
     private final KafkaTemplate<String, Object> kafkaTemplate;
     private final PaymentGateway paymentGateway;
 
@@ -42,6 +45,7 @@ public class PaymentService {
         PaymentOrder order= paymentGateway.createPaymentOrder(request.getAmount(), currency, receipt);
 
         Payment payment = new Payment();
+        payment.setProvider(order.getProvider());
         payment.setProviderOrderId(order.getOrderId());
         payment.setAccountNumber(request.getAccountNumber());
         payment.setAmount(request.getAmount());
@@ -87,16 +91,20 @@ public class PaymentService {
             String paymentId = paymentData.get("payment_id").toString();
 
             Payment payment = paymentRepository.findByProviderOrderId(orderId)
-                    .orElseThrow(() -> new RuntimeException("Paymnet not found: " + orderId));
+                    .orElseThrow(() -> new RuntimeException("Payment not found: " + orderId));
+            if ( payment.getStatus() == PaymentStatus.COMPLETED) return;
 
             payment.setStatus(PaymentStatus.COMPLETED);
             payment.setProviderPaymentId(paymentId);
             paymentRepository.save(payment);
 
+            accountServiceClient.creditBalance(payment.getAccountNumber(), payment.getAmount());
+
             Map<String, Object> event = new HashMap<>();
             event.put("paymentId", payment.getId());
             event.put("accountNumber", payment.getAccountNumber());
             event.put("amount", payment.getAmount());
+            event.put("provider", payment.getProvider());
             event.put("providerPaymentId", payment.getProviderPaymentId());
 
             kafkaTemplate.send(PAYMENT_COMPLETED_TOPIC, payment.getId(), event);
@@ -114,6 +122,8 @@ public class PaymentService {
 
             Payment payment = paymentRepository.findByProviderOrderId(orderId)
                     .orElseThrow(() -> new RuntimeException("Payment not found: " + orderId));
+            if ( payment.getStatus() == PaymentStatus.COMPLETED) return;
+            
             payment.setStatus(PaymentStatus.FAILED);
             payment.setFailureReason("Payment failed via Payment Provider");
             paymentRepository.save(payment);

@@ -37,6 +37,7 @@ public class MockGateway implements PaymentGateway {
         String mockId = "mock"+UUID.randomUUID();
 
         PaymentOrder order = new PaymentOrder();
+        order.setProvider(PaymentProvider.MOCK);
         order.setOrderId(mockId);
         order.setOrderKey(keyId);
 

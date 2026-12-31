@@ -3,6 +3,8 @@ package com.banking.transactionservice.client;
 import java.math.BigDecimal;
 
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -11,6 +13,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 @FeignClient(name = "account-service", url = "${account.service.url}")
 public interface AccountServiceClient {
 
+     @GetMapping("/api/v1/accounts/{accountNumber}/contact") 
+     String getAccountContact(
+        @PathVariable String accountNumber);
+        
     @PutMapping("/api/v1/accounts/{accountNumber}/deduct")
     String deductBalance(
             @PathVariable String accountNumber,
@@ -18,7 +24,7 @@ public interface AccountServiceClient {
 
     @PutMapping("/api/v1/accounts/{accountNumber}/credit")
     String creditBalance(
-            @PathVariable String accountNUmber,
+            @PathVariable String accountNumber,
             @RequestParam BigDecimal amount);
 
 }

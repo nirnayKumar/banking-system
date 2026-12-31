@@ -78,6 +78,7 @@ public class AccountService {
     }
 
     public BigDecimal getBalance(String accountNumber) {
+        log.info("Getting balance for account: {}", accountNumber);
         Account account = accountRepository.findByAccountNumber(accountNumber)
                 .orElseThrow(() -> new RuntimeException("Account not found"));
         return account.getBalance();
@@ -122,5 +123,12 @@ public class AccountService {
 
         log.info("Balance updated. New Balance: {}", account.getBalance());
     }
+
+    public String getAccountContact(String accountNumber){
+        Account account = accountRepository.findByAccountNumber(accountNumber)
+        .orElseThrow(() -> new RuntimeException("Account not found."));
+
+        return account.getPhone();
+    } 
 
 }

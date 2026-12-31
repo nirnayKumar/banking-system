@@ -60,7 +60,8 @@ public class RazorpayGateway implements PaymentGateway {
             
             log.info("Razorpay order created: {} ", razorpayOrder.get("id").toString());
             
-            PaymentOrder order = new PaymentOrder(razorpayOrder.get("id").toString(),keyId);
+            PaymentOrder order = new PaymentOrder(PaymentProvider.RAZORPAY,razorpayOrder.get("id").toString(),keyId);
+            
             return order;
         } catch (RazorpayException e) {
             log.error("Failed to create payment order with razorpay: {}", e.getMessage());

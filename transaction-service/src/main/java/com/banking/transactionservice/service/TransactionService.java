@@ -121,7 +121,7 @@ public class TransactionService {
         }
 
         if (!storedOtp.equals(otp)) {
-            log.warn("Wrong OTP - bloacking account and refunding: {}", transactionId);
+            log.warn("Wrong OTP - blocking account and refunding: {}", transactionId);
             redisTemplate.delete(otpKey);
             blockAccountAndCompensate(transaction,
                     "Wrong OTP entered - transaction cancelled" +
@@ -147,7 +147,7 @@ public class TransactionService {
 
         transaction.setStatus(TransactionStatus.FLAGGED);
         transaction.setFailureReason(reason +
-                "SAGA Compensation executed, amount refunded at " + LocalDateTime.now());
+                ", amount refunded at " + LocalDateTime.now());
         transactionRepository.save(transaction);
 
         Map<String, Object> refundEvent = new HashMap<>();
@@ -185,10 +185,11 @@ public class TransactionService {
         TransactionCompletedEvent completedEvent = new TransactionCompletedEvent(
                 transaction.getId(),
                 transaction.getSenderAccountNumber(),
+                transaction.getReceiverAccountNumber(),
                 transaction.getAmount(),
                 transaction.getDescription());
 
-        kafkaTemplate.send(TRANSACTION_REFUNDED_TOPIC, transaction.getId(), completedEvent);
+        kafkaTemplate.send(TRANSACTION_COMPLTETED_TOPIC, transaction.getId(), completedEvent);
 
         log.info("SAGA COMPLETE - Transaction {} completed", transaction.getId());
     }

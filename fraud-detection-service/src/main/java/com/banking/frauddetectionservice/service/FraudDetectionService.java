@@ -8,9 +8,7 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
 
 import com.banking.frauddetectionservice.client.AccountServiceClient;
@@ -81,7 +79,7 @@ public class FraudDetectionService {
 
             kafkaTemplate.send(FRAUD_CHECK_CLEAN_RESULT_TOPIC, transactionId, transactionCleanEvent);
         }
-
+        
     }
 
     private FraudCheckResult performFraudChecks(String accountNumber, BigDecimal amount, BigDecimal balance) {
@@ -99,7 +97,7 @@ public class FraudDetectionService {
                     "Unusual transaction amount - exceeds 90 % of your total balance");
         }
 
-        return new FraudCheckResult(true, null);
+        return new FraudCheckResult(false, null);
     }
 
     private boolean isVelocityExceeded(String accountNumber) {
