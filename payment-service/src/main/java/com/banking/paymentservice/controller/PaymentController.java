@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 @RestController
 @RequestMapping("/api/v1/payments")
 @Slf4j
-@RequiredArgsConstructor 
+@RequiredArgsConstructor
 public class PaymentController {
     private final PaymentService paymentService;
 
@@ -40,7 +40,8 @@ public class PaymentController {
     public ResponseEntity<Void> handleWebhook(
             @RequestBody Map<String, Object> payload) {
 
-            return ResponseEntity.ok().build();
+        paymentService.handleWebhook(payload);
+        return ResponseEntity.ok().build();
     }
 
 }

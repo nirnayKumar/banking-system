@@ -1,6 +1,14 @@
 filebeat.inputs:
 
   - type: filestream
+    id: spring-api-gateway
+    paths:
+      - /var/log/spring/api-gateway/*.log
+    fields:
+      service: api-gateway
+    fields_under_root: true
+  
+  - type: filestream
     id: spring-account
     paths:
       - /var/log/spring/account-service/*.log
