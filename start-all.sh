@@ -2,11 +2,11 @@
 
 set -e
 
-echo "Starting Docker infrastructure..."
+# echo "Starting Docker infrastructure..."
 
-docker compose up -d
+# docker compose up -d
 
-echo "Docker infrastructure started."
+# echo "Docker infrastructure started."
 
 services=(
     api-gateway
