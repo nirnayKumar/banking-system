@@ -83,15 +83,11 @@ flowchart LR
 ### Run Infrastructure & Services
 
 ```bash
-# 1. Start Docker infrastructure (MySQL w/ binlog CDC, Redis, ZooKeeper, Kafka, Debezium Connect, Kafka UI, ELK, Prometheus, Grafana)
-docker compose up -d
-
-# 2. Start microservices (note: start-all.sh currently comments out docker compose and account-service)
-cd account-service && ./mvnw spring-boot:run &
+#Start Docker infrastructure (MySQL w/ binlog CDC, Redis, ZooKeeper, Kafka, Debezium Connect, Kafka UI, ELK, Prometheus, Grafana) and microservices.
 ./start-all.sh
 ```
 
-On Windows PowerShell without Bash, run `docker compose up -d` and `./mvnw.cmd spring-boot:run` inside each service directory (starting `account-service` before dependent services).
+On Windows PowerShell without Bash, run `docker compose up -d` and `./mvnw.cmd spring-boot:run` inside each service directory.
 
 ### Local Endpoints
 
