@@ -1,6 +1,7 @@
 package com.banking.accountservice.controller;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,6 +29,11 @@ import lombok.extern.slf4j.Slf4j;
 public class AccountController {
     private final AccountService accountService;
 
+    @GetMapping
+    public ResponseEntity<List<AccountResponse>> getAllAccount() {
+        return ResponseEntity.ok(accountService.getAllAccount());
+    }
+    
     @PostMapping
     public ResponseEntity<AccountResponse> createAccount(
             @Valid @RequestBody CreateAccountRequest request) {

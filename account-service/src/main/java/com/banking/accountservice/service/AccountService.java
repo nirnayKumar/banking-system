@@ -2,6 +2,7 @@ package com.banking.accountservice.service;
 
 import java.math.BigDecimal;
 import java.security.SecureRandom;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
@@ -124,11 +125,17 @@ public class AccountService {
         log.info("Balance updated. New Balance: {}", account.getBalance());
     }
 
-    public String getAccountContact(String accountNumber){
+    public String getAccountContact(String accountNumber) {
         Account account = accountRepository.findByAccountNumber(accountNumber)
-        .orElseThrow(() -> new RuntimeException("Account not found."));
+                .orElseThrow(() -> new RuntimeException("Account not found."));
 
         return account.getPhone();
-    } 
+    }
 
+    public List<AccountResponse> getAllAccount() {
+        return accountRepository.findAll()
+                .stream()
+                .map(account -> mapToResponse(account))
+                .toList();
+    }
 }
