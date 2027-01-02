@@ -1,6 +1,6 @@
 # Distributed Banking & Fraud Detection System
 
-Event-driven banking microservices platform built with Spring Boot, Apache Kafka, Redis, MySQL, and the ELK stack.
+Event-driven banking microservices platform built with Spring Boot, Apache Kafka, Redis, MySQL, ELK, Prometheus, and Grafana.
 
 ## Overview
 
@@ -12,7 +12,7 @@ This project implements a decoupled backend for account management, fund transfe
 - **Data & Caching:** MySQL 8.0 (Spring Data JPA / Hibernate), Redis
 - **Messaging:** Apache Kafka, ZooKeeper (`confluentinc/cp-kafka:7.4.0`), Kafka UI
 - **Payments:** `razorpay-java` (`1.4.10`) with pluggable `MockGateway` / `RazorpayGateway`
-- **Observability:** Spring Boot Actuator, ECS structured JSON logging, Filebeat, Logstash, Elasticsearch, Kibana (`9.2.0`)
+- **Observability:** Spring Boot Actuator, Micrometer, Prometheus, Grafana, ECS structured JSON logging, Filebeat, Logstash, Elasticsearch, Kibana (`9.2.0`)
 - **Tooling:** Docker Compose, Maven Wrapper (`mvnw`)
 
 ## Architecture
@@ -44,6 +44,7 @@ flowchart LR
     KAFKA --> NOTIF
 
     Logs["ECS Logs (./logs)"] --> FB["Filebeat -> Logstash -> Elasticsearch -> Kibana (:5601)"]
+    Metrics["/actuator/prometheus"] --> PROM["Prometheus (:9090) -> Grafana (:3000)"]
 ```
 
 ### Microservices
@@ -60,12 +61,13 @@ flowchart LR
 - **Database-per-Service Isolation:** Separate MySQL schemas (`account_db`, `transaction_db`, `payment_db`) keep service data models independent.
 - **Saga Compensation & OTP Verification:** Flagged transfers move to `PENDING_VERIFICATION` with a 6-digit `SecureRandom` OTP stored in Redis (`5m` TTL). Expired or wrong OTPs trigger `compensateTransaction` (Feign credit back to sender, `FLAGGED` status, `transaction.refunded`), while wrong OTPs also publish `fraud.detected` to block the account.
 - **Gateway Rate Limiting & Rule-Based Fraud Detection:** `api-gateway` enforces per-IP token-bucket rate limits in Redis (`RequestRateLimiter` + `RateLimiterConfig`), while `fraud-detection-service` evaluates 60-second velocity (`5` tx/min), rolling average multiplier (`5x`), and balance depletion (`90%` of live balance).
-- **Centralized ECS Logging:** All six services emit Elastic Common Schema (ECS) JSON logs; Filebeat ships service logs to Logstash for JSON parsing and indexing into Elasticsearch (`spring-logs-YYYY.MM.dd`), searchable in Kibana.
+- **Centralized Logging & Metrics:** All six services emit ECS JSON logs shipped by Filebeat (`observability/elk/filebeat.yml`) through Logstash into Elasticsearch/Kibana, and expose Micrometer `/actuator/prometheus` metrics scraped every 15s by Prometheus (`observability/prometheus/prometheus.yml`) for Grafana.
 
 ## Engineering Decisions & Current Limitations
 
 - **Sync Debit + Async Risk Evaluation:** Deducting the sender balance synchronously prevents double-spending while keeping fraud checks asynchronous, at the cost of requiring compensating refunds on verification failure.
 - **Schema-less Kafka Payloads:** Consumers deserialize JSON into `HashMap` (`spring.json.use.type.headers=false`) to avoid shared DTO dependencies, though this weakens contract safety (e.g., `OtpGeneratedEvent` field names differ from what `NotificationEventConsumer` reads, and `transaction.refunded` uses `"acccountNumber"`).
+- **Current Gaps:** `SmsNotificationProvider` logs alerts via SLF4J rather than sending real SMS/SMTP emails, `/api/v1/payments/webhook` lacks Razorpay HMAC signature verification, no JWT/Spring Security auth is configured, and automated tests are limited to `contextLoads()` stubs.
 
 ## Local Setup
 
@@ -78,7 +80,7 @@ flowchart LR
 ### Run Infrastructure & Services
 
 ```bash
-# Start Docker infrastructure (MySQL, Redis, ZooKeeper, Kafka, Kafka UI, ELK) and all microservices
+# Start Docker infrastructure (MySQL, Redis, ZooKeeper, Kafka, Kafka UI, ELK, Prometheus, Grafana) and all microservices
 ./start-all.sh
 ```
 
@@ -88,7 +90,9 @@ On Windows PowerShell without Bash, run `docker compose up -d` and then `./mvnw.
 
 - **API Gateway:** `http://localhost:8080`
 - **Kafka UI:** `http://localhost:8000`
+- **Grafana:** `http://localhost:3000`
+- **Prometheus:** `http://localhost:9090`
 - **Kibana:** `http://localhost:5601`
 - **Elasticsearch:** `http://localhost:9200`
-- **Actuator Health:** `http://localhost:<8080-8085>/actuator/health`
+- **Actuator Health & Metrics:** `http://localhost:<8080-8085>/actuator/health` and `/actuator/prometheus`
 
